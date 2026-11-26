@@ -36,7 +36,7 @@
     h1 span{color:var(--green)}
     .hero-copy{max-width:610px;color:#c5d1ca;font-size:18px;line-height:1.65;margin-bottom:28px}
     .hero-actions{display:flex;flex-wrap:wrap;gap:11px}
-    .hero-brand-icon{width:106px;height:82px;margin-left:8px;border-radius:22px;background:#fff;color:#e3473c;display:grid;place-items:center;text-align:center;font:800 15px/1.05 Manrope,sans-serif;letter-spacing:-.03em;box-shadow:0 12px 32px rgba(0,0,0,.2);transform:rotate(4deg)}
+    .hero-brand-icon{width:106px;height:82px;margin-left:8px;border:0;border-radius:22px;background:#fff;color:#e3473c;display:grid;place-items:center;text-align:center;font:800 15px/1.05 Manrope,sans-serif;letter-spacing:-.03em;box-shadow:0 12px 32px rgba(0,0,0,.2);transform:rotate(4deg);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}.hero-brand-icon:hover{transform:rotate(0) translateY(-2px);box-shadow:0 16px 36px rgba(0,0,0,.26)}
     .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 19px;border-radius:999px;background:var(--green);color:var(--deep);text-decoration:none;font-size:14px;font-weight:700;transition:transform .18s ease,background .18s ease}
     .button:hover{transform:translateY(-2px);background:#d8fa91}
     .button.secondary{background:transparent;border:1px solid #62736a;color:white}
@@ -113,7 +113,7 @@
         <span class="eyebrow">The home training edit</span>
         <h1>Make room for <span>strong.</span></h1>
         <p class="hero-copy">Useful gear for the workouts you can actually fit into your day. Browse thirteen picks for Pilates, recovery, home strength, cardio and more.</p>
-        <div class="hero-actions"><a class="button" href="#picks">Browse the picks <span aria-hidden="true">↓</span></a><a class="button secondary" href="#about">How we curate</a><span class="hero-brand-icon" aria-label="Black Friday Picks" role="img">Black<br>Friday<br>Picks</span></div>
+        <div class="hero-actions"><a class="button" href="#picks">Browse the picks <span aria-hidden="true">↓</span></a><a class="button secondary" href="#about">How we curate</a><button class="hero-brand-icon" type="button" aria-label="Browse Black Friday Picks">Black<br>Friday<br>Picks</button></div>
       </div>
       <aside class="hero-card" aria-label="About the collection">
         <div class="hero-card-top"><span>Glow &amp; Grit field notes</span><span class="spark" aria-hidden="true">✳</span></div>
@@ -172,6 +172,10 @@
   <script>
     const filters = [...document.querySelectorAll(".filter")];
     const products = [...document.querySelectorAll(".product")];
+    document.querySelector(".hero-brand-icon").addEventListener("click", () => {
+      document.querySelector('.filter[data-filter="black-friday"]').click();
+      document.querySelector("#product-grid").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     filters.forEach((button) => button.addEventListener("click", () => {
       const category = button.dataset.filter;
       filters.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
