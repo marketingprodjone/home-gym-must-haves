@@ -94,6 +94,20 @@
     .social{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px 18px;padding:0;margin:5px 0 0;list-style:none}
     .social a{color:var(--green);font-size:13px;font-weight:700;text-decoration:none}.social a:hover{text-decoration:underline}
     .legal{max-width:1180px;margin:26px auto 0;padding-top:17px;border-top:1px solid #26352f;font-size:11px;color:#8d9c92}
+
+    .ugc-section{max-width:1180px;margin:0 auto;padding:42px 24px 0}
+    .ugc-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}
+    .ugc-heading h2{font:800 clamp(28px,3.8vw,40px)/1.05 Manrope,sans-serif;letter-spacing:-.055em;margin:7px 0 0}
+    .ugc-heading p{max-width:420px;color:var(--muted);margin:0;font-size:14px}
+    .ugc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .ugc-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fff}
+    .ugc-card video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#15241f}
+    .ugc-placeholder{aspect-ratio:9/16;display:grid;place-items:center;text-align:center;padding:18px;background:linear-gradient(145deg,#e8eddf,#dce5d6);color:#657264}
+    .ugc-placeholder span{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 12px;border-radius:50%;background:rgba(255,255,255,.8);font-size:22px;color:#273b30}
+    .ugc-placeholder strong{display:block;font:800 14px Manrope,sans-serif;color:#34463b}
+    .ugc-placeholder small{display:block;margin-top:5px;font-size:11px}
+    .ugc-caption{padding:11px 13px;font-size:12px;font-weight:700;color:#45534a}
+    @media(max-width:760px){.ugc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ugc-section{padding:32px 17px 0}.ugc-heading{display:block}.ugc-heading p{margin-top:10px}}
     @media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:30px;padding-top:56px}.hero-card{justify-self:start;max-width:460px;transform:none}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:620px){.nav{padding:11px 17px}.nav-links{gap:13px}.nav-links a:not(.nav-cta){display:none}.nav-cta{padding:9px 12px}.hero-inner{padding:48px 19px 52px}.hero-copy{font-size:16px}.hero-actions{gap:9px}.hero-brand-icon{width:88px;height:68px;margin-left:2px;border-radius:18px;font-size:13px}.hero-card{width:100%}main{padding:42px 17px 58px}.section-heading{display:block}.section-heading p{margin-top:12px}.product-grid{grid-template-columns:1fr;gap:13px}.product{display:grid;grid-template-columns:116px 1fr;min-height:156px}.product-media{height:100%;min-height:156px;padding:10px}.product-category{top:8px;left:8px;font-size:8px;padding:5px 7px}.product-body{padding:15px 13px;gap:7px}.product h3{font-size:15px}.product p{font-size:12px;margin:0}.product-link{font-size:12px}.closing{margin-top:48px;padding:26px 22px;display:block}.closing .button{margin-top:20px}.footer-inner{grid-template-columns:1fr}.social{justify-content:flex-start}.legal{margin-top:20px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
@@ -123,7 +137,17 @@
       </aside>
     </div>
   </header>
-  <main id="picks">
+
+  <section class="ugc-section" aria-labelledby="ugc-title">
+    <div class="ugc-heading"><div><span class="small-label">Real moves. Real routines.</span><h2 id="ugc-title">See it in action</h2></div><p>Quick workout inspiration from the Glow &amp; Grit community. Tap any video to play.</p></div>
+    <div class="ugc-grid">
+      <article class="ugc-card"><video controls playsinline preload="none" aria-label="Glow and Grit workout video"><source src="assets/ugc/glow-grit-ugc-01.mp4" type="video/mp4">Your browser does not support HTML video.</video><div class="ugc-caption">Home workout inspiration</div></article>
+      <article class="ugc-card"><div class="ugc-placeholder"><div><span aria-hidden="true">＋</span><strong>More workout inspiration</strong><small>UGC video coming soon</small></div></div><div class="ugc-caption">Coming soon</div></article>
+      <article class="ugc-card"><div class="ugc-placeholder"><div><span aria-hidden="true">＋</span><strong>More workout inspiration</strong><small>UGC video coming soon</small></div></div><div class="ugc-caption">Coming soon</div></article>
+      <article class="ugc-card"><div class="ugc-placeholder"><div><span aria-hidden="true">＋</span><strong>More workout inspiration</strong><small>UGC video coming soon</small></div></div><div class="ugc-caption">Coming soon</div></article>
+    </div>
+  </section>
+\n  <main id="picks">
     <div class="section-heading">
       <div><span class="small-label">The shortlist</span><h2>Build your setup</h2></div>
       <p>Fourteen product picks across Pilates, recovery, home strength, bodyweight training, cardio and add-on weight.</p>
