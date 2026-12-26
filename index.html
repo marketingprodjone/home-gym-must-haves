@@ -61,7 +61,7 @@
     .filter[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:white}
     .filter-holiday{border-color:#d8c18e;color:#765b2c;background:#fffaf0}.filter-holiday[aria-pressed="true"]{background:#765b2c;border-color:#765b2c;color:#fff}
     .holiday-feature{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 46px;padding:30px 34px;border:1px solid #e3d4b2;border-radius:24px;background:linear-gradient(115deg,#fffaf0,#f1f3e9 75%,#e5eddf);overflow:hidden}
-    .holiday-copy{max-width:690px}.holiday-copy h2{font:800 clamp(27px,4vw,42px)/1.06 Manrope,sans-serif;letter-spacing:-.055em;margin:8px 0 10px;color:#20352b}.holiday-copy p{max-width:640px;color:#58665c;margin:0 0 15px}.holiday-status{display:inline-flex;padding:8px 12px;border-radius:999px;background:#e8dfc9;color:#6e5429;font-size:12px;font-weight:800}
+    .holiday-copy{max-width:690px}.holiday-copy h2{font:800 clamp(27px,4vw,42px)/1.06 Manrope,sans-serif;letter-spacing:-.055em;margin:8px 0 10px;color:#20352b}.holiday-copy p{max-width:640px;color:#58665c;margin:0 0 15px}.holiday-status{display:inline-flex;padding:8px 12px;border-radius:999px;background:#e8dfc9;color:#6e5429;font-size:12px;font-weight:800}.holiday-status-link{text-decoration:none;cursor:pointer;gap:7px;transition:background .18s ease,color .18s ease,transform .18s ease}.holiday-status-link:hover{background:#765b2c;color:#fff;transform:translateY(-1px)}.holiday-status-link:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
     .holiday-decor{flex:0 0 150px;height:130px;border-radius:20px;background:#17372d;color:#e8c987;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;transform:rotate(3deg);box-shadow:0 12px 28px rgba(23,53,43,.15)}.holiday-decor span{font-size:11px;font-weight:800;letter-spacing:.22em}.holiday-decor strong{font-size:48px;line-height:1.05}
     .empty-state{padding:38px 24px;border:1px dashed #cbb98f;border-radius:20px;text-align:center;background:#fffaf0;color:#765b2c}.empty-state[hidden]{display:none}.empty-state strong,.empty-state span{display:block}.empty-state strong{font:800 20px Manrope,sans-serif;margin-bottom:7px}.empty-state span{font-size:14px;color:#756b57}
     @media(max-width:620px){.holiday-feature{padding:24px 20px;display:block}.holiday-decor{display:none}}
@@ -170,7 +170,7 @@
     </div>
   </section>
   <main id="picks">
-    <section class="holiday-feature" id="holiday" aria-labelledby="holiday-title"><div class="holiday-copy"><span class="small-label">THE NEW YEAR EDIT · 2027 COLLECTION</span><h2 id="holiday-title">2027 Amazon Must-Haves</h2><p>Start the year strong with hand-picked Amazon fitness finds for building your home gym, upgrading your workouts and staying motivated all year long. Discover practical gear selected for strength, movement and recovery.</p><span class="holiday-status">✦ Fresh 2027 picks are being added to the collection</span></div><div class="holiday-decor" aria-hidden="true"><span>GIFT</span><strong>✳</strong><span>MOVE</span></div></section>
+    <section class="holiday-feature" id="holiday" aria-labelledby="holiday-title"><div class="holiday-copy"><span class="small-label">THE NEW YEAR EDIT · 2027 COLLECTION</span><h2 id="holiday-title">2027 Amazon Must-Haves</h2><p>Start the year strong with hand-picked Amazon fitness finds for building your home gym, upgrading your workouts and staying motivated all year long. Discover practical gear selected for strength, movement and recovery.</p><a class="holiday-status holiday-status-link" href="#product-grid" aria-label="Explore new 2027 product releases">✦ Fresh 2027 picks are being added to the collection <span aria-hidden="true">↗</span></a></div><div class="holiday-decor" aria-hidden="true"><span>GIFT</span><strong>✳</strong><span>MOVE</span></div></section>
     <div class="section-heading">
       <div><span class="small-label">The everyday shortlist</span><h2>Build your setup</h2></div>
       <p>Explore hand-picked essentials across Pilates, recovery, home strength, bodyweight training, cardio, gym bags and more.</p>
@@ -235,6 +235,7 @@
   <script>
     const filters = [...document.querySelectorAll(".filter")];
     const products = [...document.querySelectorAll(".product")];
+    document.querySelector(".holiday-status-link")?.addEventListener("click", () => { document.querySelector(".filter[data-filter=holiday]")?.click(); });
     filters.forEach((button) => button.addEventListener("click", () => {
       const category = button.dataset.filter;
       filters.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
