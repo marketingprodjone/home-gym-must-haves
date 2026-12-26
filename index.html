@@ -42,7 +42,7 @@
     .button:hover{transform:translateY(-2px);background:#d8fa91}
     .button.secondary{background:transparent;border:1px solid #62736a;color:white}
     .button.secondary:hover{background:#20352e}
-    .hero-card{max-width:360px;justify-self:end;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);border-radius:24px;padding:23px;transform:rotate(2deg)}
+    .hero-card{width:100%;max-width:480px;justify-self:end;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);border-radius:24px;padding:23px}.hero-image-wrap{width:100%;max-width:470px;justify-self:end;overflow:hidden;border-radius:26px;border:1px solid rgba(255,255,255,.2);box-shadow:0 24px 65px rgba(0,0,0,.28);background:#fff}.hero-image{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
     .hero-card-top{display:flex;justify-content:space-between;align-items:center;color:#d8e2dc;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
     .spark{color:var(--green);font-size:19px}
     .hero-card-title{font-family:Manrope,sans-serif;font-size:25px;line-height:1.15;font-weight:800;letter-spacing:-.04em;margin:38px 0 10px}
@@ -129,8 +129,8 @@
     .ugc-product a.ugc-buy-link{display:inline-flex;align-items:center;justify-self:start;gap:6px;width:max-content;padding:7px 11px;border:1px solid var(--accent);border-radius:999px;background:#f2f6ef}
     .ugc-product a:hover{text-decoration:underline}
     @media(max-width:760px){.ugc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ugc-section{padding:32px 17px 0}.ugc-heading{display:block}.ugc-heading p{margin-top:10px}}
-    @media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:30px;padding-top:56px}.hero-card{justify-self:start;max-width:460px;transform:none}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:620px){.nav{padding:11px 17px}.nav-links{gap:13px}.nav-links a:not(.nav-cta){display:none}.nav-cta{padding:9px 12px}.hero-inner{padding:48px 19px 52px}.hero-copy{font-size:16px}.hero-actions{gap:9px}.hero-brand-icon{width:88px;height:68px;margin-left:2px;border-radius:18px;font-size:13px}.hero-card{width:100%}main{padding:42px 17px 58px}.section-heading{display:block}.section-heading p{margin-top:12px}.product-grid{grid-template-columns:1fr;gap:13px}.product{display:grid;grid-template-columns:116px 1fr;min-height:156px}.product-media{height:100%;min-height:156px;padding:10px}.product-category{top:8px;left:8px;font-size:8px;padding:5px 7px}.product-body{padding:15px 13px;gap:7px}.product h3{font-size:15px}.product p{font-size:12px;margin:0}.product-link{font-size:12px}.closing{margin-top:48px;padding:26px 22px;display:block}.closing .button{margin-top:20px}.footer-inner{grid-template-columns:1fr}.social{justify-content:flex-start}.legal{margin-top:20px}}
+    @media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:30px;padding-top:56px}.hero-image-wrap{justify-self:start;max-width:560px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:620px){.nav{padding:11px 17px}.nav-links{gap:13px}.nav-links a:not(.nav-cta){display:none}.nav-cta{padding:9px 12px}.hero-inner{padding:48px 19px 52px}.hero-copy{font-size:16px}.hero-actions{gap:9px}.hero-brand-icon{width:88px;height:68px;margin-left:2px;border-radius:18px;font-size:13px}.hero-image-wrap{width:100%;max-width:100%}.hero-image{aspect-ratio:4/5;object-fit:contain}main{padding:42px 17px 58px}.section-heading{display:block}.section-heading p{margin-top:12px}.product-grid{grid-template-columns:1fr;gap:13px}.product{display:grid;grid-template-columns:116px 1fr;min-height:156px}.product-media{height:100%;min-height:156px;padding:10px}.product-category{top:8px;left:8px;font-size:8px;padding:5px 7px}.product-body{padding:15px 13px;gap:7px}.product h3{font-size:15px}.product p{font-size:12px;margin:0}.product-link{font-size:12px}.closing{margin-top:48px;padding:26px 22px;display:block}.closing .button{margin-top:20px}.footer-inner{grid-template-columns:1fr}.social{justify-content:flex-start}.legal{margin-top:20px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
   </style>
 </head>
@@ -150,11 +150,8 @@
         <p class="hero-copy">Discover practical Amazon fitness finds selected to help you build your home gym, stay consistent and make every workout count in 2027.</p>
         <div class="hero-actions"><a class="button" href="#holiday">Explore 2027 picks <span aria-hidden="true">↓</span></a><a class="button secondary" href="#picks">Shop all fitness gear</a></div>
       </div>
-      <aside class="hero-card" aria-label="Holiday and New Year collection">
-        <div class="hero-card-top"><span>The 2027 edit</span><span class="spark" aria-hidden="true">✳</span></div>
-        <div class="hero-card-title">New year.<br>Stronger goals.</div>
-        <p>Fresh Amazon finds for home workouts, strength training and everyday fitness goals.</p>
-        <div class="mini-stats"><div><strong>CURATED</strong><span>fitness finds</span></div><div><strong>HOME</strong><span>workout essentials</span></div><div><strong>2027</strong><span>stronger goals</span></div></div>
+      <aside class="hero-image-wrap" aria-label="Glow &amp; Grit 2027 fitness essentials collection">
+        <img class="hero-image" src="Amazon%20fitness%20oprema%20za%202027.png" alt="Glow &amp; Grit Amazon fitness essentials for 2027, featuring products from the store's collections" loading="eager" fetchpriority="high">
       </aside>
     </div>
   </header>
